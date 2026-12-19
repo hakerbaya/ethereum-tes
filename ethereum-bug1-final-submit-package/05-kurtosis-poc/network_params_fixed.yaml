@@ -1,0 +1,40 @@
+# LIGHT version for 8 GB RAM laptop: 1 Lighthouse + 1 Prysm (not 2+2)
+# Same images, same Gloas epoch, same devnet mnemonic as original.
+# No dora explorer (saves RAM). Use only if 4-node run fails / OOM / stuck.
+participants:
+  - el_type: geth
+    el_image: ethpandaops/geth:glamsterdam-devnet-8
+    cl_type: lighthouse
+    cl_image: ethpandaops/lighthouse:glamsterdam-devnet-8
+    vc_image: ethpandaops/lighthouse:glamsterdam-devnet-8
+    count: 1
+    supernode: true
+  - el_type: geth
+    el_image: ethpandaops/geth:glamsterdam-devnet-8
+    cl_type: prysm
+    cl_image: ethpandaops/prysm-beacon-chain:glamsterdam-devnet-8
+    vc_image: ethpandaops/prysm-validator:glamsterdam-devnet-8
+    count: 1
+    supernode: true
+
+network_params:
+  network: kurtosis
+  network_id: "3151908"
+  preset: mainnet
+  seconds_per_slot: 6
+  slot_duration_ms: 6000
+  num_validator_keys_per_node: 64
+  genesis_delay: 30
+  fulu_fork_epoch: 0
+  gloas_fork_epoch: 1
+  withdrawal_type: "0x02"
+  validator_balance: 32
+  deploy_eip8282_contracts: true
+  preregistered_validator_keys_mnemonic: "giant issue aisle success illegal bike spike question tent bar rely arctic volcano long crawl hungry vocal artwork sniff fantasy very lucky have athlete"
+  shuffle_genesis_validators: false
+
+global_log_level: info
+
+port_publisher:
+  cl:
+    enabled: true
