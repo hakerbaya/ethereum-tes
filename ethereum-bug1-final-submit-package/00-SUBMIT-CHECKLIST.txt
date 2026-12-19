@@ -1,0 +1,11 @@
+Target: Lighthouse
+Severity: Low
+Glamsterdam specific: Yes
+Vulnerable commit: 57c2abc1
+Title: Lighthouse Gloas proposer-preferences first-seen race allows concurrent conflicting preferences to overwrite cached fee recipient
+
+Use 02-form-fields.md for form boxes.
+Use 03-poc-field-with-full-code.txt for Proof of Concept box.
+Attach 01-full-report.md and Kurtosis zip/folder if upload allowed.
+Honest note: Kurtosis code written but NOT run here. Replica PoC was run.
+Do NOT pay fee/burn. If form asks money, stop and screenshot.

@@ -1,0 +1,4 @@
+py_ecc>=7.0.0
+mnemonic>=0.20
+requests>=2.31
+PyYAML>=6.0

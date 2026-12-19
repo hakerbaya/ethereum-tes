@@ -1,0 +1,50 @@
+# Kurtosis ethereum-package args for Bug 1 (Gloas proposer-preferences race)
+# NOT RUN in the authoring VM (no Docker/Kurtosis). Requires Docker + Kurtosis >= 1.23.0, ~16 GB RAM.
+#
+# Topology: 2x Lighthouse + 2x Prysm beacon nodes, each with geth EL and its own VC.
+# Why 2 of each: inject A/B into one node, observe propagation/cache divergence on the others.
+#
+# Images: ethPandaOps glamsterdam-devnet-8 tags (Plataberget set, EF blog 2026-08-17).
+# IMPORTANT: these floating devnet tags may NOT contain the exact pinned commits from the
+# report (Lighthouse 57c2abc1 / Prysm 96cbd592). For bounty-grade evidence, build images
+# from those commits and replace the tags below. Record `docker image inspect` digests.
+participants:
+  - el_type: geth
+    el_image: ethpandaops/geth:glamsterdam-devnet-8
+    cl_type: lighthouse
+    cl_image: ethpandaops/lighthouse:glamsterdam-devnet-8
+    vc_image: ethpandaops/lighthouse:glamsterdam-devnet-8
+    count: 2
+  - el_type: geth
+    el_image: ethpandaops/geth:glamsterdam-devnet-8
+    cl_type: prysm
+    cl_image: ethpandaops/prysm-beacon-chain:glamsterdam-devnet-8
+    vc_image: ethpandaops/prysm-validator:glamsterdam-devnet-8
+    count: 2
+
+network_params:
+  network: kurtosis
+  network_id: "3151908"
+  preset: mainnet
+  seconds_per_slot: 6          # faster epochs; remove if clients reject (default 12)
+  slot_duration_ms: 6000
+  num_validator_keys_per_node: 64   # 4 nodes x 64 = 256 validators
+  genesis_delay: 30
+  fulu_fork_epoch: 0
+  gloas_fork_epoch: 1          # fork transition after genesis (0 = Gloas at genesis)
+  withdrawal_type: "0x02"
+  validator_balance: 32
+  deploy_eip8282_contracts: true
+  # Public default devnet mnemonic (ethereum-package default). Devnet only,
+  # NEVER a real mnemonic. Injector derives keys from this via EIP-2334.
+  preregistered_validator_keys_mnemonic: "giant issue aisle success illegal bike spike question tent bar rely arctic volcano long crawl hungry vocal artwork sniff fantasy very lucky have athlete"
+  shuffle_genesis_validators: false
+
+additional_services:
+  - dora
+
+global_log_level: debug
+
+port_publisher:
+  cl:
+    enabled: true
